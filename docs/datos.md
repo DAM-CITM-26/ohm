@@ -1,4 +1,3 @@
-
 # Modelo de datos
 
 ## Origen de los datos
@@ -9,7 +8,7 @@ El acceso a la API está centralizado en `src/data/api.js`. Este archivo contien
 
 La API es pública y no necesita clave de autenticación.
 
-Los datos locales se mantienen en `src/data/restaurantes.js` para las funcionalidades que todavía no utilizan la API.
+En `src/data/restaurantes.js` solo quedan `SIGUIENDO` (los Foodies que sigo) y `EMOJI_COCINA` (el emoji de cada cocina). El resto de datos llega de la API.
 
 ## Acceso a la API
 
@@ -69,12 +68,13 @@ Las reseñas se construyen a partir de los comentarios de DummyJSON.
 |---|---|---|---|
 | `id` | `number` | `93` | `id` del comentario |
 | `foodieId` | `number` | `105` | `user.id` del comentario |
+| `nombreFoodie` | `string` | `"Emily Johnson"` | `user.fullName` del comentario |
 | `nota` | `number` | `5` | `rating` de la receta, redondeado |
 | `texto` | `string` | `"These are fabulous ideas!"` | `body` del comentario |
 
 En `pedirRestaurantes()` cada restaurante recibe una reseña simplificada que contiene únicamente la nota.
 
-En `pedirRestaurante(id)` se obtienen los comentarios correspondientes y se construyen las reseñas completas.
+En `pedirRestaurante(id)` se obtienen los comentarios correspondientes y se construyen las reseñas completas. `nombreFoodie` solo existe en estas reseñas y se muestra en la ficha con un enlace al perfil del Foodie.
 
 La nota de cada reseña procede de la valoración de la receta, por lo que todas las reseñas de un mismo restaurante comparten esa nota.
 
@@ -97,20 +97,7 @@ No se copian otros datos personales de prueba, como correo electrónico o teléf
 
 ## Datos que siguen siendo locales
 
-El archivo `src/data/restaurantes.js` mantiene algunos datos utilizados por la aplicación.
-
-### Restaurantes
-
-`RESTAURANTES` contiene una lista local de nueve restaurantes con información de ejemplo:
-
-- Identificador.
-- Nombre.
-- Tipo de cocina.
-- Barrio.
-- Precio.
-- Reseñas.
-
-Actualmente, estos datos siguen utilizándose en la ficha individual de restaurante (`src/pages/Restaurante.jsx`).
+El archivo `src/data/restaurantes.js` mantiene dos datos que no vienen de la API.
 
 ### Usuarios seguidos
 
@@ -155,7 +142,7 @@ En el Sprint 2 se amplía el uso de la API para incorporar los perfiles de Foodi
 
 La pantalla de inicio utiliza `useRestaurantes()` para cargar los establecimientos desde la API. La sección de Foodies utiliza `useFoodies()` para mostrar el listado de usuarios, mientras que la ficha individual de un Foodie utiliza `useFoodie(id)` para obtener su información.
 
-La ficha individual de restaurante todavía utiliza el array local `RESTAURANTES`.
+La ficha individual de restaurante utiliza `useRestaurante(id)`, que obtiene el restaurante y sus reseñas desde la API mediante `pedirRestaurante(id)`.
 
 ## Funciones auxiliares
 
@@ -167,6 +154,7 @@ El archivo `src/utils/restaurantes.js` contiene funciones que trabajan con los d
 | `resenadoPorSeguidos(restaurante, siguiendo)` | Comprueba si algún Foodie seguido ha reseñado el restaurante. |
 | `filtrarRestaurantes(restaurantes, filtros, siguiendo)` | Filtra los restaurantes por texto, cocina y usuarios seguidos. |
 | `cocinasDe(restaurantes)` | Obtiene los tipos de cocina sin repetir. |
+| `restaurantesDeFoodie(restaurantes, foodieId)` | Obtiene los restaurantes que ha reseñado un Foodie concreto. |
 
 Estas funciones son independientes de la interfaz y reciben los datos como argumentos.
 
@@ -184,6 +172,6 @@ Las principales limitaciones son:
 - Las notas de las reseñas se obtienen de la valoración de la receta.
 - Los textos de los comentarios pueden aparecer en inglés.
 - Las cocinas se traducen mediante un mapa de equivalencias.
-- Algunas pantallas todavía utilizan datos locales.
+- Los Foodies seguidos (`SIGUIENDO`) están escritos en el código. En el Sprint 3 pasarán a ser estado de la aplicación.
 
 Esta adaptación permite desarrollar y probar la aplicación sin disponer de una API gastronómica específica.
