@@ -53,6 +53,7 @@ export async function pedirRestaurante(id) {
     const resenas = comments.map((c) => ({
         id: c.id,
         foodieId: c.user.id,
+        nombreFoodie: c.user.fullName,
         nota: Math.round(receta.rating),
         texto: c.body,
     }))

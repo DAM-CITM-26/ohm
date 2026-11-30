@@ -1,56 +1,60 @@
-import { Link, useParams } from 'react-router-dom'
-import { RESTAURANTES } from '../data/restaurantes.js'
-import { Portada } from '../components/atomos/Portada.jsx'
+import { useNavigate, useParams } from 'react-router-dom'
 import { Nota } from '../components/atomos/Nota.jsx'
+import { Portada } from '../components/atomos/Portada.jsx'
+import { FilaResena } from '../components/moleculas/FilaResena.jsx'
+import { Vacio } from '../components/moleculas/Vacio.jsx'
+import Cargando from '../components/Cargando.jsx'
+import ErrorCarga from '../components/Error.jsx'
+import { useRestaurante } from '../hooks/useRestaurante.js'
 import { notaMedia } from '../utils/restaurantes.js'
 
-export function Restaurante() {
+// La ficha de un restaurante (/restaurante/3). Guardar y valorar llegan en el Sprint 3.
+export default function Restaurante() {
   const { id } = useParams()
+  const navigate = useNavigate()
+  const { datos: restaurante, cargando, error, reintentar } = useRestaurante(id)
 
-  // TODO: Cuando Arnau termine s2-hooks-restaurantes, sustituir esta búsqueda por useRestaurante(id)
-  const restaurante = RESTAURANTES.find((r) => String(r.id) === String(id))
+  if (cargando) return <Cargando mensaje="Cargando restaurante…" />
 
-  if (!restaurante) {
+  if (error === 'Ese restaurante no existe') {
     return (
-      <section className="page">
-        <h2>Restaurante no encontrado</h2>
-        <p>No existe ningún restaurante con el identificador {id}.</p>
-        <Link to="/">Volver al inicio</Link>
+      <section className="stack">
+        <Vacio icono="🧭" texto="Este restaurante no existe." />
+        <button type="button" className="btn" onClick={() => navigate('/')}>
+          Volver al inicio
+        </button>
       </section>
     )
   }
+  if (error) return <ErrorCarga mensaje={error} onReintentar={reintentar} />
 
   return (
-    <section className="page">
-      <Link to="/">← Volver</Link>
-
-      <article className="card" style={{ marginTop: '1rem' }}>
+    <article className="stack">
+      <button type="button" className="btn btn-secundario" onClick={() => navigate(-1)}>
+        ← Volver
+      </button>
+      <h2>{restaurante.nombre}</h2>
+      <div className="card">
         <Portada cocina={restaurante.cocina} />
-        <div className="card-cuerpo">
-          <h1>{restaurante.nombre}</h1>
-          <p className="card-meta">
-            {restaurante.cocina} · {restaurante.barrio} · {restaurante.precio}
-          </p>
-          <Nota valor={notaMedia(restaurante.resenas)} />
-        </div>
-      </article>
-
-      <section style={{ marginTop: '1.5rem' }}>
-        <h2>Reseñas ({restaurante.resenas.length})</h2>
-        {restaurante.resenas.length === 0 ? (
-          <p>Este restaurante todavía no tiene reseñas.</p>
-        ) : (
-          <ul>
-            {restaurante.resenas.map((resena, index) => (
-              <li key={`${resena.foodieId}-${index}`}>
-                Foodie #{resena.foodieId} — Nota: <strong>{resena.nota}/5</strong>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-    </section>
+      </div>
+      <div className="row">
+        <Nota valor={notaMedia(restaurante.resenas)} />
+        <span className="tag">{restaurante.cocina}</span>
+        <span className="tag">{restaurante.precio}</span>
+      </div>
+      <p>
+        📍 {restaurante.direccion} · {restaurante.barrio}
+      </p>
+      <h2>Reseñas</h2>
+      {restaurante.resenas.length === 0 ? (
+        <Vacio icono="✍️" texto="Todavía no hay reseñas." />
+      ) : (
+        <ul className="list">
+          {restaurante.resenas.map((resena) => (
+            <FilaResena key={resena.id} resena={resena} />
+          ))}
+        </ul>
+      )}
+    </article>
   )
 }
-
-export default Restaurante
