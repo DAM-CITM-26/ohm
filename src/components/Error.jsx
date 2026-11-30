@@ -1,20 +1,18 @@
 export default function Error({ mensaje = 'Ha ocurrido un error al cargar los datos.', onReintentar }) {
   return (
-    <div style={{ padding: '2rem', textAlign: 'center', color: '#b91c1c' }} role="alert">
-      <p>{mensaje}</p>
+    <div className="vacio" role="alert">
+      <p className="icono" aria-hidden="true">⚠️</p>
+      <p style={{ color: 'var(--color-peligro)', fontWeight: 600 }}>{mensaje}</p>
       {onReintentar && (
         <button
           type="button"
+          className="btn btn-secundario"
           onClick={onReintentar}
-          style={{
-            marginTop: '0.75rem',
-            padding: '0.5rem 1rem',
-            cursor: 'pointer',
-          }}
+          style={{ marginTop: 'var(--espacio-3)' }}
         >
           Reintentar
         </button>
       )}
     </div>
-  );
+  )
 }

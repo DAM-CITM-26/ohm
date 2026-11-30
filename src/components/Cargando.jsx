@@ -1,7 +1,8 @@
 export default function Cargando({ mensaje = 'Cargando...' }) {
   return (
-    <div style={{ padding: '2rem', textAlign: 'center' }} role="status">
+    <div className="vacio" role="status">
+      <p className="icono" aria-hidden="true">⏳</p>
       <p>{mensaje}</p>
     </div>
-  );
+  )
 }
