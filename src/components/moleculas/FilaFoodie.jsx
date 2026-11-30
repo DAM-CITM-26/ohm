@@ -11,7 +11,7 @@ export function FilaFoodie({ foodie, loSigo }) {
         <h3>{foodie.nombre}</h3>
         <p className="card-meta">{foodie.bio}</p>
       </Link>
-      {loSigo && <span className="tag">Siguiendo</span>}
+      {loSigo && <span className="tag tag-rapida">Siguiendo</span>}
     </li>
   )
 }
