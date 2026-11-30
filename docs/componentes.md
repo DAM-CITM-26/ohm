@@ -1,4 +1,3 @@
-
 # Mapa de componentes
 
 ## Organización general
@@ -21,9 +20,10 @@ Se encuentran en `src/components/atomos/`.
 
 | Componente | Función |
 |---|---|
+| `Avatar.jsx` | Muestra un círculo con la primera letra del nombre de un Foodie. |
 | `Chip.jsx` | Representa un botón pequeño utilizado para seleccionar filtros. |
-| `Nota.jsx` | Muestra la valoración de un restaurante. |
-| `Portada.jsx` | Muestra la imagen o representación visual de la cocina de un restaurante. |
+| `Nota.jsx` | Muestra la valoración media de un restaurante mediante estrellas. |
+| `Portada.jsx` | Muestra una representación visual de la cocina de un restaurante mediante un emoji. |
 
 ### Moléculas
 
@@ -31,10 +31,12 @@ Se encuentran en `src/components/moleculas/`.
 
 | Componente | Función |
 |---|---|
-| `Buscador.jsx` | Permite introducir texto para buscar restaurantes. |
+| `Buscador.jsx` | Permite introducir texto para buscar restaurantes por nombre o barrio. |
 | `Chips.jsx` | Agrupa botones para seleccionar filtros. |
-| `TarjetaRestaurante.jsx` | Muestra la información resumida de un restaurante. |
-| `Vacio.jsx` | Muestra un mensaje cuando no hay resultados. |
+| `FilaFoodie.jsx` | Muestra un Foodie con su avatar, nombre, biografía y si se encuentra entre los usuarios seguidos. Enlaza con su perfil. |
+| `FilaResena.jsx` | Muestra una reseña con el nombre del Foodie, su valoración y el texto. |
+| `TarjetaRestaurante.jsx` | Muestra la información resumida de un restaurante, su cocina, ubicación, precio y valoración. |
+| `Vacio.jsx` | Muestra un mensaje cuando no hay resultados o contenido disponible. |
 
 ### Organismos
 
@@ -42,8 +44,8 @@ Se encuentran en `src/components/organismos/`.
 
 | Componente | Función |
 |---|---|
-| `Cabecera.jsx` | Representa la cabecera de la aplicación. |
-| `ListaRestaurantes.jsx` | Muestra una lista de tarjetas de restaurantes. |
+| `Cabecera.jsx` | Representa la cabecera de la aplicación con el nombre OhM. |
+| `ListaRestaurantes.jsx` | Muestra una lista de tarjetas de restaurantes o un mensaje cuando no hay resultados. |
 
 ### Componentes auxiliares
 
@@ -51,8 +53,8 @@ Se encuentran directamente en `src/components/`.
 
 | Componente | Función |
 |---|---|
-| `Cargando.jsx` | Muestra el estado de carga de los datos. |
-| `Error.jsx` | Muestra los errores y permite volver a intentar la petición. |
+| `Cargando.jsx` | Muestra un mensaje mientras se están obteniendo los datos. |
+| `Error.jsx` | Muestra los errores de carga y permite volver a intentar la petición. |
 
 ## Pantallas
 
@@ -60,16 +62,16 @@ Las pantallas se encuentran en `src/pages/`.
 
 | Archivo | Función |
 |---|---|
-| `inicio.jsx` | Pantalla principal con búsqueda, filtros y lista de restaurantes. |
-| `Restaurante.jsx` | Muestra la información y las reseñas de un restaurante. |
+| `Inicio.jsx` | Pantalla principal con buscador, filtros y listado de restaurantes. |
+| `Restaurante.jsx` | Muestra la ficha individual de un restaurante, su información y sus reseñas. |
+| `Foodies.jsx` | Muestra el listado de Foodies obtenidos desde la API. |
+| `Foodie.jsx` | Muestra el perfil de un Foodie y los restaurantes que ha reseñado. |
 
-Las rutas y pantallas adicionales se gestionan desde `src/App.jsx`.
-
-Actualmente, las vistas de Foodies, Guardados y detalle del Foodie están representadas mediante componentes provisionales dentro de `App.jsx`.
+La pantalla de Guardados todavía es provisional y se encuentra definida directamente en `src/App.jsx`.
 
 ## Estado y comunicación entre componentes
 
-El estado de la pantalla de inicio se gestiona mediante el hook `useState` de React.
+El estado de las pantallas se gestiona mediante los hooks de React, principalmente `useState`.
 
 En `Inicio` se mantienen tres estados:
 
@@ -83,21 +85,34 @@ Los estados se pasan a los componentes mediante props.
 
 Los componentes hijos comunican los cambios al componente padre mediante funciones como `onCambio`.
 
-De esta manera, el componente `Inicio` controla los filtros y la lista de restaurantes muestra los resultados actualizados.
+De esta manera, `Inicio` controla los filtros y la lista de restaurantes muestra los resultados actualizados.
+
+En otras pantallas también se utilizan estados de carga y error mediante hooks personalizados.
+
+En `Foodie.jsx` se utiliza además `useRef` para situar el foco en el nombre del perfil al abrir la pantalla, mejorando la accesibilidad.
 
 ## Carga de datos
 
-Los datos de los restaurantes se obtienen mediante el hook `useRestaurantes()`.
+La aplicación utiliza hooks personalizados para separar la obtención de datos de la interfaz.
 
-Este hook utiliza las funciones de `src/data/api.js` para realizar las peticiones a DummyJSON.
+| Hook | Función |
+|---|---|
+| `useRestaurantes()` | Obtiene el listado de restaurantes. |
+| `useRestaurante(id)` | Obtiene la información de un restaurante según su identificador. |
+| `useFoodies()` | Obtiene el listado de Foodies. |
+| `useFoodie(id)` | Obtiene el perfil de un Foodie según su identificador. |
 
-Se gestionan tres estados:
+Estos hooks utilizan las funciones de `src/data/api.js` para realizar las peticiones a DummyJSON.
+
+Gestionan tres estados principales:
 
 - `cargando`: indica que los datos se están obteniendo.
 - `error`: almacena un posible error.
-- `datos`: contiene los restaurantes recibidos.
+- `datos`: contiene la información recibida.
 
-La pantalla de inicio muestra `Cargando` mientras espera la respuesta y `Error` si se produce algún problema.
+También incluyen una función `reintentar` que permite repetir la petición cuando se produce un error.
+
+Las pantallas utilizan los componentes `Cargando` y `Error` para mostrar los estados correspondientes.
 
 ## Lógica y utilidades
 
@@ -109,12 +124,13 @@ El archivo `src/utils/restaurantes.js` contiene funciones independientes de la i
 | `resenadoPorSeguidos()` | Comprueba si un restaurante tiene reseñas de usuarios seguidos. |
 | `filtrarRestaurantes()` | Aplica los filtros de búsqueda, cocina y seguimiento. |
 | `cocinasDe()` | Obtiene las cocinas disponibles sin repetirlas. |
+| `restaurantesDeFoodie()` | Obtiene los restaurantes que ha reseñado un Foodie concreto. |
 
 Esta separación permite reutilizar la lógica y mantener los componentes más sencillos.
 
 ## Flujo de funcionamiento
 
-La pantalla de inicio sigue este flujo:
+### Pantalla de inicio
 
 1. `Inicio` llama al hook `useRestaurantes()`.
 2. El hook solicita los datos mediante `api.js`.
@@ -123,7 +139,29 @@ La pantalla de inicio sigue este flujo:
 5. `Buscador` y `Chips` permiten modificar los filtros.
 6. `filtrarRestaurantes()` calcula los resultados.
 7. `ListaRestaurantes` muestra las tarjetas correspondientes.
-8. `TarjetaRestaurante` utiliza otros componentes para mostrar la información.
+8. `TarjetaRestaurante` utiliza `Nota` y `Portada` para mostrar la información.
+
+### Pantalla de Foodies
+
+1. `Foodies` llama al hook `useFoodies()`.
+2. El hook obtiene los usuarios desde DummyJSON.
+3. Los datos se muestran mediante `FilaFoodie`.
+4. Cada fila permite acceder al perfil del Foodie correspondiente.
+
+### Perfil de un Foodie
+
+1. `Foodie` obtiene el identificador de la URL mediante `useParams()`.
+2. Utiliza `useFoodie(id)` para cargar el perfil.
+3. Utiliza `useRestaurantes()` para obtener los restaurantes.
+4. `restaurantesDeFoodie()` filtra los restaurantes reseñados por ese usuario.
+5. `ListaRestaurantes` muestra los resultados.
+
+### Ficha de un restaurante
+
+1. `Restaurante` obtiene el identificador de la URL mediante `useParams()`.
+2. Utiliza `useRestaurante(id)` para obtener los datos.
+3. Muestra la información del restaurante y su valoración.
+4. `FilaResena` muestra las reseñas recibidas y permite acceder al perfil de quien las ha escrito.
 
 ## Arquitectura del proyecto
 
