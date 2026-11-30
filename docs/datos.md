@@ -140,18 +140,22 @@ export const EMOJI_COCINA = {
 
 ## Relación entre los datos y los hooks
 
-Los hooks permiten obtener los datos y gestionar los estados de las peticiones.
+Los hooks permiten obtener los datos de la API y gestionar los estados de las peticiones, evitando repetir esta lógica en las páginas de la aplicación.
 
 | Hook | Función |
 |---|---|
 | `useRestaurantes()` | Obtiene la lista de restaurantes mediante `pedirRestaurantes()`. |
-| `useRestaurante(id)` | Permite obtener un restaurante mediante su identificador. |
+| `useRestaurante(id)` | Obtiene un restaurante concreto mediante su identificador. |
+| `useFoodies()` | Obtiene la lista de Foodies mediante `pedirFoodies()`. |
+| `useFoodie(id)` | Obtiene un Foodie concreto mediante su identificador. |
 
-Los hooks gestionan los estados de carga, error y reintento.
+Los cuatro hooks gestionan los estados de carga, error y reintento de las peticiones.
 
-La pantalla de inicio utiliza `useRestaurantes()` para cargar los establecimientos desde la API.
+En el Sprint 2 se amplía el uso de la API para incorporar los perfiles de Foodies. De esta manera, tanto los restaurantes como los usuarios pueden obtenerse de forma independiente según las necesidades de cada pantalla.
 
-La ficha individual todavía utiliza el array local `RESTAURANTES`.
+La pantalla de inicio utiliza `useRestaurantes()` para cargar los establecimientos desde la API. La sección de Foodies utiliza `useFoodies()` para mostrar el listado de usuarios, mientras que la ficha individual de un Foodie utiliza `useFoodie(id)` para obtener su información.
+
+La ficha individual de restaurante todavía utiliza el array local `RESTAURANTES`.
 
 ## Funciones auxiliares
 
