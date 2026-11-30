@@ -1,31 +1,52 @@
+# Rutas de OhM
 
-# Rutas de Ohm
+OhM usa React Router. `BrowserRouter` envuelve la app en `src/main.jsx` y las rutas están en `src/App.jsx`.
 
-La aplicación Ohm utiliza React Router para gestionar la navegación entre sus diferentes páginas.
+## Árbol de rutas
 
-## Rutas disponibles
+```
+BrowserRouter                      (src/main.jsx)
+└── App · <Routes>                 (src/App.jsx)
+    └── "/"  →  Layout             (Cabecera + pestañas NavLink + <Outlet />)
+        ├── index               →  Inicio
+        ├── "foodies"           →  Foodies
+        ├── "guardados"         →  Guardados (provisional, Sprint 3)
+        ├── "restaurante/:id"   →  Restaurante
+        ├── "foodie/:id"        →  Foodie
+        └── "*"                 →  NoEncontrado (404)
+```
 
-| Ruta | Descripción |
-|---|---|
-| `/` | Página de inicio con el listado de restaurantes. |
-| `/foodies` | Página con el listado de foodies. |
-| `/guardados` | Página de restaurantes guardados. |
-| `/restaurante/:id` | Muestra el detalle de un restaurante según su ID. |
-| `/foodie/:id` | Muestra el perfil de un foodie según su ID. |
-| `*` | Muestra una página cuando la ruta no existe. |
+Todas cuelgan de `Layout`: la cabecera y las pestañas se ven siempre y solo cambia lo que pinta `<Outlet />`.
 
-## Navegación
+## Tabla de rutas
 
-La navegación se realiza mediante:
+| URL | Pantalla | Qué muestra | Datos |
+|---|---|---|---|
+| `/` | Inicio | Buscador, chips, contador y lista | `useRestaurantes()` |
+| `/foodies` | Foodies | Lista de Foodies | `useFoodies()` |
+| `/guardados` | Guardados | Provisional (Sprint 3) | — |
+| `/restaurante/:id` | Restaurante | Ficha con dirección y reseñas | `useRestaurante(id)` |
+| `/foodie/:id` | Foodie | Perfil y sus restaurantes | `useFoodie(id)` + `useRestaurantes()` |
+| otra | NoEncontrado | «Página no encontrada» | — |
 
-- **BrowserRouter:** permite gestionar las rutas de la aplicación.
-- **NavLink:** permite navegar entre las diferentes páginas.
-- **Outlet:** muestra el contenido de la página seleccionada dentro del layout.
+## Cómo se navega
 
-## Parámetros dinámicos
+| Desde | Elemento | Va a |
+|---|---|---|
+| Pestañas (Layout) | `NavLink` (clase `activa`; Inicio lleva `end`) | `/`, `/foodies`, `/guardados` |
+| TarjetaRestaurante | `Link` | `/restaurante/:id` |
+| FilaFoodie | `Link` | `/foodie/:id` |
+| FilaResena | `Link` con el nombre | `/foodie/:id` |
+| Ficha y perfil | «← Volver» con `useNavigate()` | `navigate(-1)` |
+| Ficha/perfil con id inexistente | botón | `/` o `/foodies` |
 
-Las rutas `/restaurante/:id` y `/foodie/:id` utilizan el parámetro `id` para identificar el restaurante o foodie que se quiere consultar.
+## Parámetros
+`/restaurante/:id` y `/foodie/:id` leen `id` con `useParams()` y se lo pasan al hook.
 
-## Ruta no encontrada
+## Errores
+- Ruta inexistente (`/hola`): `path="*"` muestra NoEncontrado dentro del layout.
+- Id inexistente (`/restaurante/9999`): la API da 404, api.js lanza «Ese restaurante no existe» y se ve el estado vacío con «Volver».
+- Fallo de red: componente Error con «Reintentar».
 
-La ruta `*` se utiliza para mostrar una página de error cuando el usuario accede a una dirección que no existe.
+## Accesibilidad
+En `/foodie/:id`, `useRef` lleva el foco al nombre (sin `querySelector`).
