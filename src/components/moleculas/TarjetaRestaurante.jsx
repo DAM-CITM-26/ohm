@@ -8,14 +8,14 @@ export function TarjetaRestaurante({ restaurante, siguiendo }) {
     <Link to={`/restaurante/${restaurante.id}`} className="card">
       <Portada cocina={restaurante.cocina} />
       <div className="card-cuerpo">
-        <h2>{restaurante.nombre}</h2>
+        <h3>{restaurante.nombre}</h3>
         <p className="card-meta">
           {restaurante.cocina} · {restaurante.barrio} · {restaurante.precio}
         </p>
         <div className="row">
           <Nota valor={notaMedia(restaurante.resenas)} />
           {resenadoPorSeguidos(restaurante, siguiendo) && (
-            <span className="tag">Lo recomienda alguien que sigues</span>
+            <span className="tag tag-media">Lo recomienda alguien que sigues</span>
           )}
         </div>
       </div>
