@@ -11,7 +11,7 @@ Proyecto de Desarrollo de Aplicaciones Móviles (DAM 2026-27, CITM). Desarrollad
 |---|---|
 | Ainhoa Carayol | [@ainhoacf](https://github.com/ainhoacf) |
 | Lucía Sangüesa | [@luciasamo](https://github.com/luciasamo) |
-| Arnau Valls | [@arnoldvg23](https://github.com/arnoldvg23) |
+| Arnau Valls | [@arnauvg](https://github.com/arnauvg) |
 
 ## Cómo arrancar la app
 
