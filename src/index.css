@@ -1,5 +1,5 @@
 /* ESTILOS DE OhM · adaptados de la referencia de clase.
-   1. Tokens (Style Guide). 2. Esqueleto. 3. Patrones. */
+1. Tokens (Style Guide). 2. Esqueleto. 3. Patrones. */
 
 /* 1. TOKENS (los de vuestro Style Guide) */
 :root {
@@ -104,6 +104,7 @@ main {
 
 /* Colocar sin pensar: en columna o en fila, con hueco entre elementos */
 .stack { display: flex; flex-direction: column; gap: var(--espacio-4); }
+.stack > .btn { align-self: flex-start; }
 .row { display: flex; align-items: center; gap: var(--espacio-2); flex-wrap: wrap; }
 .seccion { margin-bottom: var(--espacio-5); }
 
@@ -170,10 +171,11 @@ main {
   height: 44px;
   flex: none;
   border-radius: 50%;
+  background: var(--color-primario);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #FFFFFF;
+  color: var(--color-sobre-primario);
   font-weight: 700;
 }
 
