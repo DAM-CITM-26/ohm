@@ -5,14 +5,16 @@ import { FilaResena } from '../components/moleculas/FilaResena.jsx'
 import { Vacio } from '../components/moleculas/Vacio.jsx'
 import Cargando from '../components/Cargando.jsx'
 import ErrorCarga from '../components/Error.jsx'
+import { useGuardados } from '../context/GuardadosContext.jsx'
 import { useRestaurante } from '../hooks/useRestaurante.js'
 import { notaMedia } from '../utils/restaurantes.js'
 
-// La ficha de un restaurante (/restaurante/3). Guardar y valorar llegan en el Sprint 3.
+// La ficha de un restaurante (/restaurante/3).
 export default function Restaurante() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { datos: restaurante, cargando, error, reintentar } = useRestaurante(id)
+  const { estaGuardado, alternarGuardado } = useGuardados()
 
   if (cargando) return <Cargando mensaje="Cargando restaurante…" />
 
@@ -27,6 +29,8 @@ export default function Restaurante() {
     )
   }
   if (error) return <ErrorCarga mensaje={error} onReintentar={reintentar} />
+
+  const guardado = estaGuardado(restaurante.id)
 
   return (
     <article className="stack">
@@ -45,6 +49,14 @@ export default function Restaurante() {
       <p>
         📍 {restaurante.direccion} · {restaurante.barrio}
       </p>
+      <button
+        type="button"
+        className={guardado ? 'btn btn-secundario' : 'btn'}
+        aria-pressed={guardado}
+        onClick={() => alternarGuardado(restaurante.id)}
+      >
+        {guardado ? '★ Guardado' : '☆ Guardar restaurante'}
+      </button>
       <h2>Reseñas</h2>
       {restaurante.resenas.length === 0 ? (
         <Vacio icono="✍️" texto="Todavía no hay reseñas." />
