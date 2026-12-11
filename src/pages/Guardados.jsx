@@ -2,12 +2,13 @@ import { ListaRestaurantes } from '../components/organismos/ListaRestaurantes.js
 import Cargando from '../components/Cargando.jsx'
 import ErrorCarga from '../components/Error.jsx'
 import { useGuardados } from '../context/GuardadosContext.jsx'
-import { SIGUIENDO } from '../data/restaurantes.js'
+import { useUsuario } from '../context/UsuarioContext.jsx'
 import { useRestaurantes } from '../hooks/useRestaurantes.js'
 
 export default function Guardados() {
   const { datos, cargando, error, reintentar } = useRestaurantes()
   const { guardados } = useGuardados()
+  const { siguiendo } = useUsuario()
 
   if (cargando) return <Cargando mensaje="Cargando guardados…" />
   if (error) return <ErrorCarga mensaje={error} onReintentar={reintentar} />
@@ -25,7 +26,7 @@ export default function Guardados() {
       </p>
       <ListaRestaurantes
         restaurantes={restaurantesGuardados}
-        siguiendo={SIGUIENDO}
+        siguiendo={siguiendo}
         textoVacio="Todavía no has guardado ningún restaurante."
       />
     </section>
