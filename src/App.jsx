@@ -1,21 +1,11 @@
-
 import { Routes, Route } from 'react-router-dom'
 import Layout from './Layout.jsx'
 import Inicio from './pages/Inicio.jsx'
 import Restaurante from './pages/Restaurante.jsx'
 import Foodies from './pages/Foodies.jsx'
 import Foodie from './pages/Foodie.jsx'
-
-
-function Guardados() {
-  return <h2>Guardados</h2>
-}
-
-
-
-function NoEncontrado() {
-  return <h2>Página no encontrada</h2>
-}
+import Guardados from './pages/Guardados.jsx'
+import NoEncontrado from './pages/NoEncontrado.jsx'
 
 export default function App() {
   return (
