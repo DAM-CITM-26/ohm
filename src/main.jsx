@@ -4,12 +4,15 @@ import { HashRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
 import { GuardadosProvider } from './context/GuardadosContext.jsx'
+import { UsuarioProvider } from './context/UsuarioContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <HashRouter>
       <GuardadosProvider>
-        <App />
+        <UsuarioProvider>
+          <App />
+        </UsuarioProvider>
       </GuardadosProvider>
     </HashRouter>
   </StrictMode>,
