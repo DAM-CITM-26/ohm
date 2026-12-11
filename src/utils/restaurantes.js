@@ -39,3 +39,20 @@ export function restaurantesDeFoodie(restaurantes, foodieId) {
     restaurante.resenas.some((resena) => resena.foodieId === foodieId),
   )
 }
+
+// Seguir o dejar de seguir: añade el id si no está y lo quita si ya está (sin repetir)
+export function alternarId(lista, id) {
+  return lista.includes(id) ? lista.filter((otro) => otro !== id) : [...lista, id]
+}
+
+// Guarda mi nota de un restaurante; si ya lo había valorado, la cambia
+export function valorarRestaurante(misValoraciones, restauranteId, nota) {
+  const otras = misValoraciones.filter((v) => v.restauranteId !== restauranteId)
+  return [...otras, { restauranteId, nota }]
+}
+
+// Las reseñas de un restaurante con mi valoración añadida (para la nota media)
+export function resenasCon(restaurante, misValoraciones) {
+  const mia = misValoraciones.find((v) => v.restauranteId === restaurante.id)
+  return mia ? [...restaurante.resenas, { foodieId: 0, nota: mia.nota }] : restaurante.resenas
+}
