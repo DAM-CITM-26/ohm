@@ -1,4 +1,5 @@
 import { useNavigate, useParams } from 'react-router-dom'
+import { EstrellasPulsables } from '../components/atomos/EstrellasPulsables.jsx'
 import { Nota } from '../components/atomos/Nota.jsx'
 import { Portada } from '../components/atomos/Portada.jsx'
 import { FilaResena } from '../components/moleculas/FilaResena.jsx'
@@ -6,8 +7,10 @@ import { Vacio } from '../components/moleculas/Vacio.jsx'
 import Cargando from '../components/Cargando.jsx'
 import ErrorCarga from '../components/Error.jsx'
 import { useGuardados } from '../context/GuardadosContext.jsx'
+import { useUsuario } from '../context/UsuarioContext.jsx'
 import { useRestaurante } from '../hooks/useRestaurante.js'
-import { notaMedia } from '../utils/restaurantes.js'
+import { notaMedia, resenasCon } from '../utils/restaurantes.js'
+
 
 // La ficha de un restaurante (/restaurante/3).
 export default function Restaurante() {
@@ -15,6 +18,8 @@ export default function Restaurante() {
   const navigate = useNavigate()
   const { datos: restaurante, cargando, error, reintentar } = useRestaurante(id)
   const { estaGuardado, alternarGuardado } = useGuardados()
+  // Mi valoración, desde el Context
+  const { misValoraciones, miNota, valorar } = useUsuario()
 
   if (cargando) return <Cargando mensaje="Cargando restaurante…" />
 
@@ -42,7 +47,7 @@ export default function Restaurante() {
         <Portada cocina={restaurante.cocina} />
       </div>
       <div className="row">
-        <Nota valor={notaMedia(restaurante.resenas)} />
+        <Nota valor={notaMedia(resenasCon(restaurante, misValoraciones))} />
         <span className="tag">{restaurante.cocina}</span>
         <span className="tag">{restaurante.precio}</span>
       </div>
@@ -57,6 +62,11 @@ export default function Restaurante() {
       >
         {guardado ? '★ Guardado' : '☆ Guardar restaurante'}
       </button>
+      <h2>Tu valoración</h2>
+      <EstrellasPulsables
+        valor={miNota(restaurante.id)}
+        onCambio={(nota) => valorar(restaurante.id, nota)}
+      />
       <h2>Reseñas</h2>
       {restaurante.resenas.length === 0 ? (
         <Vacio icono="✍️" texto="Todavía no hay reseñas." />
