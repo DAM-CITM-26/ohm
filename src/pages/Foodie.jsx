@@ -5,17 +5,19 @@ import { Vacio } from '../components/moleculas/Vacio.jsx'
 import { ListaRestaurantes } from '../components/organismos/ListaRestaurantes.jsx'
 import Cargando from '../components/Cargando.jsx'
 import ErrorCarga from '../components/Error.jsx'
-import { SIGUIENDO } from '../data/restaurantes.js'
+import { useUsuario } from '../context/UsuarioContext.jsx'
 import { useFoodie } from '../hooks/useFoodie.js'
 import { useRestaurantes } from '../hooks/useRestaurantes.js'
 import { restaurantesDeFoodie } from '../utils/restaurantes.js'
 
-// El perfil de un Foodie (/foodie/3). Seguir llega en el Sprint 3.
+// El perfil de un Foodie (/foodie/3), con el botón de seguir
 export default function Foodie() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { datos: foodie, cargando, error, reintentar } = useFoodie(id)
   const restaurantes = useRestaurantes()
+  // Seguir y dejar de seguir, desde el Context
+  const { siguiendo, loSigo, alternarSeguir } = useUsuario()
 
   // useRef: al abrir el perfil, el foco va al nombre (accesibilidad), sin querySelector
   const titulo = useRef(null)
@@ -50,13 +52,20 @@ export default function Foodie() {
       <div className="row">
         <Avatar nombre={foodie.nombre} />
         <h2 ref={titulo} tabIndex={-1}>{foodie.nombre}</h2>
-        {SIGUIENDO.includes(foodie.id) && <span className="tag">Siguiendo</span>}
       </div>
       <p>{foodie.bio}</p>
+      <button
+        type="button"
+        className={loSigo(foodie.id) ? 'btn btn-secundario' : 'btn'}
+        aria-pressed={loSigo(foodie.id)}
+        onClick={() => alternarSeguir(foodie.id)}
+      >
+        {loSigo(foodie.id) ? '✓ Siguiendo' : '＋ Seguir'}
+      </button>
       <h2>Sus restaurantes</h2>
       <ListaRestaurantes
         restaurantes={suyos}
-        siguiendo={SIGUIENDO}
+        siguiendo={siguiendo}
         textoVacio="Todavía no ha reseñado nada."
       />
     </article>

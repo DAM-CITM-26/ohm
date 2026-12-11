@@ -4,13 +4,15 @@ import { Chips } from '../components/moleculas/Chips.jsx'
 import { ListaRestaurantes } from '../components/organismos/ListaRestaurantes.jsx'
 import Cargando from '../components/Cargando.jsx'
 import ErrorCarga from '../components/Error.jsx'
-import { SIGUIENDO } from '../data/restaurantes.js'
+import { useUsuario } from '../context/UsuarioContext.jsx'
 import { useRestaurantes } from '../hooks/useRestaurantes.js'
 import { cocinasDe, filtrarRestaurantes } from '../utils/restaurantes.js'
 
 export default function Inicio() {
   // Los restaurantes llegan de la API a través del hook
   const { datos, cargando, error, reintentar } = useRestaurantes()
+  // Los Foodies que sigo, desde el Context (para el chip «Siguiendo»)
+  const { siguiendo } = useUsuario()
 
   // Lo que cambia mientras se usa la pantalla
   const [texto, setTexto] = useState('')
@@ -21,7 +23,7 @@ export default function Inicio() {
   if (error) return <ErrorCarga mensaje={error} onReintentar={reintentar} />
 
   // Valor calculado: no es estado, se recalcula en cada render
-  const restaurantes = filtrarRestaurantes(datos, { texto, cocina, vista }, SIGUIENDO)
+  const restaurantes = filtrarRestaurantes(datos, { texto, cocina, vista }, siguiendo)
 
   return (
     <section className="stack">
@@ -33,7 +35,7 @@ export default function Inicio() {
       </p>
       <ListaRestaurantes
         restaurantes={restaurantes}
-        siguiendo={SIGUIENDO}
+        siguiendo={siguiendo}
         textoVacio="No hay restaurantes con estos filtros."
       />
     </section>
