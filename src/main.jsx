@@ -11,6 +11,10 @@ createRoot(document.getElementById('root')).render(
       <GuardadosProvider>
         <App />
       </GuardadosProvider>
+
+        if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+          navigator.serviceWorker.register('./sw.js')
+        }
     </HashRouter>
   </StrictMode>,
 )
