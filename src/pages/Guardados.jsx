@@ -1,6 +1,6 @@
 import { ListaRestaurantes } from '../components/organismos/ListaRestaurantes.jsx'
 import Cargando from '../components/Cargando.jsx'
-import ErrorCarga from '../components/Error.jsx'
+import ErrorCarga from '../components/ErrorCarga.jsx'
 import { useGuardados } from '../context/GuardadosContext.jsx'
 import { useUsuario } from '../context/UsuarioContext.jsx'
 import { useRestaurantes } from '../hooks/useRestaurantes.js'
