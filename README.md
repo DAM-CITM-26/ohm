@@ -32,6 +32,7 @@ Vite te mostrará en la terminal la dirección local (normalmente http://localho
 - `npm run build`: genera la versión de producción.
 - `npm run preview`: sirve esa versión en local.
 - `npm run lint`: revisa el código con Oxlint.
+- `npm test`: ejecuta las pruebas unitarias con Vitest.
 
 ## Tecnologías
 
@@ -41,6 +42,10 @@ Vite te mostrará en la terminal la dirección local (normalmente http://localho
 - JavaScript.
 - DummyJSON como API pública de datos.
 - Oxlint para analizar el código.
+- Context API y `localStorage` (guardados, seguidos y valoraciones).
+- CSS Modules.
+- Vitest para las pruebas unitarias.
+- GitHub Pages para publicar la app.
 
 ## Enlaces
 
@@ -64,6 +69,17 @@ Vite te mostrará en la terminal la dirección local (normalmente http://localho
 | `public/` | Archivos estáticos de la aplicación. |
 
 Además, `src/index.css` contiene los estilos de la aplicación, adaptados de la referencia de clase.
+
+## Carpetas
+
+- `src/components`: componentes reutilizables (átomos, moléculas y organismos), más `Layout`, `Cargando` y `ErrorCarga`.
+- `src/pages`: una pantalla por fichero.
+- `src/context`: Context de guardados y de usuario.
+- `src/hooks`: custom hooks (estado, lógica y efectos).
+- `src/data`: llamadas a la API (`api.js`).
+- `src/utils`: funciones puras y sus pruebas.
+- `public`: iconos y manifiesto de la app instalable.
+- `docs`: modelo de datos, componentes y rutas.
 
 ## Datos y API
 
