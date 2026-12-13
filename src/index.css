@@ -165,19 +165,6 @@ main {
 }
 .list li .crece { flex: 1; min-width: 0; }
 
-/* Avatar: un círculo con una letra */
-.avatar {
-  width: 44px;
-  height: 44px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--color-primario);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-sobre-primario);
-  font-weight: 700;
-}
 
 /* Etiqueta */
 .tag {
