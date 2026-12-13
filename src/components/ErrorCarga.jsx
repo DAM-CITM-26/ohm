@@ -1,4 +1,4 @@
-export default function Error({ mensaje = 'Ha ocurrido un error al cargar los datos.', onReintentar }) {
+export default function ErrorCarga({ mensaje = 'Ha ocurrido un error al cargar los datos.', onReintentar }) {
   return (
     <div className="vacio" role="alert">
       <p className="icono" aria-hidden="true">⚠️</p>

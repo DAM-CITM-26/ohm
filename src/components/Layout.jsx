@@ -1,6 +1,6 @@
 
 import { Outlet, NavLink } from 'react-router-dom'
-import { Cabecera } from './components/organismos/Cabecera.jsx'
+import { Cabecera } from './organismos/Cabecera.jsx'
 
 export default function Layout() {
   return (

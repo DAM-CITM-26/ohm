@@ -1,7 +1,7 @@
 import { FilaFoodie } from '../components/moleculas/FilaFoodie.jsx'
 import { Vacio } from '../components/moleculas/Vacio.jsx'
 import Cargando from '../components/Cargando.jsx'
-import ErrorCarga from '../components/Error.jsx'
+import ErrorCarga from '../components/ErrorCarga.jsx'
 import { useUsuario } from '../context/UsuarioContext.jsx'
 import { useFoodies } from '../hooks/useFoodies.js'
 
