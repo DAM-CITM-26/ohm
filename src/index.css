@@ -122,15 +122,6 @@ main {
 .card-meta { font-size: 0.85rem; color: var(--color-texto-suave); }
 .card-cuerpo .tag { align-self: flex-start; }
 
-/* Portada de color (cuando no hay imagen) */
-.portada {
-  aspect-ratio: 16 / 9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.2rem;
-  color: #FFFFFF;
-}
 
 /* Rejilla de tarjetas: tantas columnas como quepan */
 .grid {
