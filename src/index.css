@@ -240,7 +240,6 @@ main {
 
 /* Estrellas (las que se pulsan son botones) */
 .estrellas { color: var(--color-acento); letter-spacing: 2px; }
-.estrellas button { border: none; background: none; font-size: 1.6rem; color: var(--color-acento); cursor: pointer; padding: 0 2px; }
 
 /* Selector de cantidad − / + */
 .cantidad { display: flex; align-items: center; gap: var(--espacio-3); }
