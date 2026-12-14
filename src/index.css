@@ -76,13 +76,6 @@ main {
 .card-cuerpo .tag { align-self: flex-start; }
 
 
-/* Rejilla de tarjetas: tantas columnas como quepan */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: var(--espacio-3);
-}
-
 /* Carrusel: una fila que se desliza de lado */
 .carrusel {
   display: flex;
