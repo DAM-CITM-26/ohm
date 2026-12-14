@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { Buscador } from '../components/moleculas/Buscador.jsx'
 import { Chips } from '../components/moleculas/Chips.jsx'
@@ -26,10 +27,11 @@ export default function Inicio() {
   const restaurantes = filtrarRestaurantes(datos, { texto, cocina, vista }, siguiendo)
 
   return (
-    <section className="stack">
+    <section className="stack inicio">
       <Buscador valor={texto} onCambio={setTexto} />
       <Chips opciones={['Todos', 'Siguiendo']} valor={vista} onCambio={setVista} />
       <Chips opciones={['Todas', ...cocinasDe(datos)]} valor={cocina} onCambio={setCocina} />
+      <h2>Restaurantes</h2>
       <p className="card-meta">
         {restaurantes.length} {restaurantes.length === 1 ? 'restaurante' : 'restaurantes'}
       </p>

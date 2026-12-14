@@ -11,7 +11,7 @@
 }
 
 .estrellas {
-  color: var(--color-acento);
+  color: var(--color-primario-contraste);
   letter-spacing: 2px;
 }
 

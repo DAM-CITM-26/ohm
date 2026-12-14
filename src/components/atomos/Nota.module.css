@@ -1,5 +1,13 @@
-/* Nota media: estrella naranja y número en negrita, como «4,8» en el Figma */
 .estrellas {
-  color: var(--color-acento);
-  font-weight: 700;
+  color: var(--color-primario-contraste);
+  letter-spacing: 2px;
+}
+
+.estrellas button {
+  border: none;
+  background: none;
+  font-size: 1.6rem;
+  color: var(--color-primario-contraste);
+  cursor: pointer;
+  padding: 0 2px;
 }

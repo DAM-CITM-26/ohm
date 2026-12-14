@@ -24,6 +24,7 @@ Se encuentran en `src/components/atomos/`.
 | `Chip.jsx` | Representa un botón pequeño utilizado para seleccionar filtros. |
 | `Nota.jsx` | Muestra la valoración media de un restaurante mediante estrellas. |
 | `Portada.jsx` | Muestra una representación visual de la cocina de un restaurante mediante un emoji. |
+| `EstrellasPulsables.jsx` | Permite al usuario seleccionar una valoración mediante estrellas interactivas. |
 
 ### Moléculas
 
@@ -67,12 +68,16 @@ Las pantallas se encuentran en `src/pages/`.
 | `Restaurante.jsx` | Muestra la ficha individual de un restaurante, su información y sus reseñas. |
 | `Foodies.jsx` | Muestra el listado de Foodies obtenidos desde la API. |
 | `Foodie.jsx` | Muestra el perfil de un Foodie y los restaurantes que ha reseñado. |
-
-La pantalla de Guardados todavía es provisional y se encuentra definida directamente en `src/App.jsx`.
+| `Guardados.jsx` | Muestra los restaurantes guardados por el usuario. |
+| `NoEncontrado.jsx` | Muestra un mensaje cuando se accede a una ruta inexistente.
 
 ## Estado y comunicación entre componentes
 
-El estado de las pantallas se gestiona mediante los hooks de React, principalmente `useState`.
+La aplicación combina el estado local de React con Context API para gestionar la información compartida entre pantallas.
+
+### Estado local
+
+El estado de cada pantalla se gestiona mediante hooks de React, principalmente `useState`.
 
 En `Inicio` se mantienen tres estados:
 
@@ -82,15 +87,26 @@ En `Inicio` se mantienen tres estados:
 | `vista` | Controla el filtro Todos / Siguiendo. |
 | `cocina` | Controla el filtro por tipo de cocina. |
 
-Los estados se pasan a los componentes mediante props.
+Los estados se pasan a los componentes mediante props. Los componentes hijos comunican los cambios al componente padre mediante funciones como `onCambio`.
 
-Los componentes hijos comunican los cambios al componente padre mediante funciones como `onCambio`.
+### Estado compartido
 
-De esta manera, `Inicio` controla los filtros y la lista de restaurantes muestra los resultados actualizados.
+Para compartir información entre diferentes pantallas se utilizan dos contextos ubicados en `src/context/`:
+
+| Contexto | Función |
+|---|---|
+| `GuardadosContext` | Gestiona los restaurantes guardados y los almacena en `localStorage` mediante la clave `ohm-guardados`. |
+| `UsuarioContext` | Gestiona los Foodies seguidos y las valoraciones del usuario, almacenándolos en `localStorage` mediante las claves `ohm-siguiendo` y `ohm-valoraciones`. |
+
+Las pantallas acceden a estos datos y funcionalidades mediante los hooks `useGuardados()` y `useUsuario()`.
+
+Ambos contextos envuelven el componente `App` desde `src/main.jsx`, por lo que la información está disponible en las diferentes pantallas.
+
+### Comunicación y accesibilidad
 
 En otras pantallas también se utilizan estados de carga y error mediante hooks personalizados.
 
-En `Foodie.jsx` se utiliza además `useRef` para situar el foco en el nombre del perfil al abrir la pantalla, mejorando la accesibilidad.
+En `Foodie.jsx` se utiliza `useRef` para situar el foco en el nombre del perfil al abrir la pantalla, mejorando la accesibilidad.
 
 ## Carga de datos
 

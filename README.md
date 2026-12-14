@@ -36,16 +36,16 @@ Vite te mostrará en la terminal la dirección local (normalmente http://localho
 
 ## Tecnologías
 
-- React 19.
-- Vite 8.
-- React Router.
-- JavaScript.
+- React 19.3.1.
+- Vite 8.3.6.
+- React Router DOM 7.18.7.
+- JavaScript (ES Modules).
 - DummyJSON como API pública de datos.
 - Oxlint para analizar el código.
-- Context API y `localStorage` (guardados, seguidos y valoraciones).
-- CSS Modules.
-- Vitest para las pruebas unitarias.
-- GitHub Pages para publicar la app.
+- Context API y `localStorage` para gestionar datos persistentes.
+- CSS Modules y CSS global.
+- Vitest 5.1.2 para las pruebas unitarias.
+- GitHub Pages para publicar la aplicación.
 
 ## Enlaces
 
@@ -68,6 +68,8 @@ Vite te mostrará en la terminal la dirección local (normalmente http://localho
 | `src/utils/` | Funciones auxiliares para calcular notas, filtrar restaurantes y obtener cocinas. |
 | `docs/` | Documentación técnica: modelo de datos (`datos.md`), mapa de componentes (`componentes.md`) y rutas (`rutas.md`). |
 | `public/` | Archivos estáticos de la aplicación. |
+| `src/context/` | Contextos para gestionar el estado compartido de la aplicación, como guardados y usuario. |
+| `src/index.css` | Estilos globales y variables de diseño de la aplicación. |
 
 Además, `src/index.css` contiene los estilos de la aplicación, adaptados de la referencia de clase.
 
@@ -86,7 +88,9 @@ Además, `src/index.css` contiene los estilos de la aplicación, adaptados de la
 
 La aplicación utiliza DummyJSON para obtener información de restaurantes y usuarios. Los datos recibidos se adaptan al modelo propio de OhM mediante `src/data/api.js`.
 
-La pantalla de inicio utiliza datos obtenidos mediante hooks. Algunas funcionalidades todavía utilizan datos locales.
+Las recetas se presentan como restaurantes y se complementan con datos locales generados para campos que la API no proporciona, como el barrio, el precio y la dirección. También se obtienen comentarios para las reseñas de los restaurantes.
+
+La aplicación combina estos datos externos con información y funcionalidades gestionadas localmente.
 
 Para más información, consulta [docs/datos.md](docs/datos.md).
 

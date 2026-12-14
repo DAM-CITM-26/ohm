@@ -8,7 +8,7 @@ El acceso a la API está centralizado en `src/data/api.js`. Este archivo contien
 
 La API es pública y no necesita clave de autenticación.
 
-En `src/data/restaurantes.js` solo quedan `SIGUIENDO` (los Foodies que sigo) y `EMOJI_COCINA` (el emoji de cada cocina). El resto de datos llega de la API.
+En `src/data/restaurantes.js` se mantiene `EMOJI_COCINA`, un objeto que relaciona los tipos de cocina con los emojis utilizados en las portadas de los restaurantes. El resto de los datos se obtiene de la API o se gestiona mediante el estado de la aplicación.
 
 ## Acceso a la API
 
@@ -97,23 +97,7 @@ No se copian otros datos personales de prueba, como correo electrónico o teléf
 
 ## Datos que siguen siendo locales
 
-El archivo `src/data/restaurantes.js` mantiene dos datos que no vienen de la API.
-
-### Usuarios seguidos
-
-`SIGUIENDO` es un array de identificadores de Foodies que representa los usuarios seguidos inicialmente.
-
-```javascript
-export const SIGUIENDO = [1, 3]
-```
-
-Se utiliza para filtrar restaurantes que han sido reseñados por alguno de los Foodies seguidos.
-
-### Emojis de cocina
-
-`EMOJI_COCINA` es un objeto que relaciona cada tipo de cocina con un emoji utilizado en la interfaz.
-
-Ejemplo:
+El archivo `src/data/restaurantes.js` contiene `EMOJI_COCINA`, un objeto que relaciona cada tipo de cocina con un emoji utilizado en la interfaz.
 
 ```javascript
 export const EMOJI_COCINA = {
@@ -122,8 +106,12 @@ export const EMOJI_COCINA = {
   Italiana: '🍝',
   Vegetariana: '🥗',
   Mexicana: '🌮',
+  China: '🥟',
+  Vietnamita: '🍲',
 }
 ```
+
+Estos emojis permiten identificar visualmente los distintos tipos de cocina en las portadas de los restaurantes.
 
 ## Relación entre los datos y los hooks
 
@@ -172,6 +160,5 @@ Las principales limitaciones son:
 - Las notas de las reseñas se obtienen de la valoración de la receta.
 - Los textos de los comentarios pueden aparecer en inglés.
 - Las cocinas se traducen mediante un mapa de equivalencias.
-- Los Foodies seguidos (`SIGUIENDO`) están escritos en el código. En el Sprint 3 pasarán a ser estado de la aplicación.
 
 Esta adaptación permite desarrollar y probar la aplicación sin disponer de una API gastronómica específica.
