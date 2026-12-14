@@ -52,6 +52,7 @@ Vite te mostrará en la terminal la dirección local (normalmente http://localho
 - **Trello:** https://trello.com/b/2AWGRpmC/ohm
 - **Referencia:** https://dam-citm-26.github.io/referencias/ohm/ (código en [github.com/DAM-CITM-26/referencias](https://github.com/DAM-CITM-26/referencias)).
 - **API de datos:** [DummyJSON](https://dummyjson.com) (pública, sin clave).
+- **App publicada:** https://dam-citm-26.github.io/ohm/
 
 ## Estructura del proyecto
 
