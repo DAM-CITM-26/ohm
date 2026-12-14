@@ -5,6 +5,13 @@
   text-decoration: none;
 }
 
+/* Nombre en negro, como en la lista de «Siguiendo» del Figma */
+.enlace h3 {
+  color: var(--color-texto);
+  font-family: var(--fuente);
+  font-weight: 500;
+}
+
 .meta {
   font-size: 0.85rem;
   color: var(--color-texto-suave);
@@ -12,7 +19,7 @@
 
 .tag {
   display: inline-block;
-  padding: 2px 10px;
+  padding: 4px 16px;
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
@@ -20,7 +27,8 @@
   color: var(--color-texto);
 }
 
+/* «Siguiendo» en naranja, como en el Figma */
 .tagRapida {
-  background: #DCEFE6;
-  color: #1E5A45;
+  background: var(--color-primario);
+  color: var(--color-sobre-primario);
 }

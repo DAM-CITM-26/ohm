@@ -11,9 +11,25 @@
   /* en pantallas anchas, alineada con el contenido (máximo 720 px, centrado) */
   padding-inline: max(var(--espacio-4), calc((100% - 720px) / 2 + var(--espacio-4)));
   background: var(--color-fondo);
-  border-bottom: 1px solid var(--color-borde);
 }
 
 .cabecera h1 {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-secundario);
+}
+
+/* Logo de OhM (el omega con el bol del Figma) delante del título */
+.cabecera h1 {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  color: var(--color-primario);
+}
+
+.cabecera h1::before {
+  content: "";
+  width: 40px;
+  height: 36px;
+  background: url('../../assets/logo-ohm.png') center / contain no-repeat;
 }

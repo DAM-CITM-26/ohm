@@ -1,21 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+
 /* ESTILOS DE OhM · adaptados de la referencia de clase.
 1. Tokens (Style Guide). 2. Esqueleto. 3. Patrones. */
 
 /* 1. TOKENS (los de vuestro Style Guide) */
 :root {
-  --color-primario: #193819;
-  --color-sobre-primario: #FFFFFF;
+  /* Colores del Figma de OhM */
+  --color-primario: #FC8A2D;        /* primary: naranja (acciones y activo) */
+  --color-sobre-primario: #1C1C1C;  /* texto encima del naranja */
+  --color-secundario: #2A3C22;      /* secondary: verde oscuro (títulos) */
   --color-acento: #FC8A2D;
-  --color-fondo: #F8F8F8;
-  --color-superficie: #FFFFFF;
+  --color-fondo: #FFFFFF;           /* fondo */
+  --color-superficie: #F7F7F7;      /* surface: tarjetas */
   --color-texto: #1C1C1C;
   --color-texto-suave: #5E5F60;
-  --color-borde: #E4E4E2;
+  --color-borde: #E0E0E0;           /* chips y botones grises */
   --color-peligro: #B23A3A;
+  --sombra: 0 4px 10px rgba(0, 0, 0, 0.12);
 
+  /* Tipografías del Figma: Poppins para títulos, Inter para el texto */
   --fuente: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --fuente-titulos: var(--fuente);
-  --radio: 12px;
+  --fuente-titulos: 'Poppins', var(--fuente);
+  --radio: 16px;
   --espacio-1: 4px;
   --espacio-2: 8px;
   --espacio-3: 12px;
@@ -35,8 +41,8 @@ body {
 }
 
 h1, h2, h3 { margin: 0; line-height: 1.2; }
-h2 { font-size: 1.1rem; margin-bottom: var(--espacio-3); }
-h3 { font-size: 1rem; }
+h2 { font-size: 1.25rem; font-weight: 600; color: var(--color-secundario); margin-bottom: var(--espacio-3); }
+h3 { font-size: 1rem; font-weight: 600; color: var(--color-secundario); }
 p { margin: 0; }
 img { max-width: 100%; display: block; }
 
@@ -47,7 +53,8 @@ img { max-width: 100%; display: block; }
    El padding de abajo evita que la barra fija tape lo último. */
 main {
   padding: var(--espacio-4);
-  padding-bottom: calc(var(--alto-pestanas) + var(--espacio-5));
+  /* la barra de pestañas flota a 16 px del borde: se deja su alto y algo más */
+  padding-bottom: calc(var(--alto-pestanas) + var(--espacio-5) * 2);
   max-width: 720px;
   margin: 0 auto;
 }
@@ -64,8 +71,9 @@ main {
 /* Tarjeta */
 .card {
   background: var(--color-superficie);
-  border: 1px solid var(--color-borde);
+  border: none;
   border-radius: var(--radio);
+  box-shadow: var(--sombra);
   overflow: hidden;
   color: inherit;
   text-decoration: none;
@@ -97,8 +105,8 @@ main {
   gap: var(--espacio-3);
   padding: var(--espacio-3);
   background: var(--color-superficie);
-  border: 1px solid var(--color-borde);
   border-radius: var(--radio);
+  box-shadow: var(--sombra);
 }
 
 
@@ -106,7 +114,7 @@ main {
 /* Etiqueta */
 .tag {
   display: inline-block;
-  padding: 2px 10px;
+  padding: 4px 14px;
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
@@ -121,14 +129,15 @@ main {
 .btn {
   border: none;
   border-radius: 999px;
-  padding: 10px 18px;
+  padding: 8px 20px;
   font: inherit;
+  font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
   background: var(--color-primario);
   color: var(--color-sobre-primario);
 }
-.btn-secundario { background: transparent; color: var(--color-primario); border: 1px solid var(--color-primario); }
+.btn-secundario { background: var(--color-borde); color: var(--color-texto); border: none; }
 .btn-peligro { background: var(--color-peligro); }
 .btn-icono {
   border: none;
@@ -223,9 +232,58 @@ h1, h2, h3 { font-family: var(--fuente-titulos); }
 .formulario { background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: var(--radio); padding: var(--espacio-4); }
 .field textarea { min-height: 90px; resize: vertical; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-secundario { background: transparent; }
+/* Botones que se encienden y apagan (Seguir, Guardar), como en el Figma:
+   apagado en gris («Seguir») y encendido en naranja («Siguiendo») */
+.btn[aria-pressed="false"] { background: var(--color-borde); color: var(--color-texto); }
+.btn[aria-pressed="true"] { background: var(--color-primario); color: var(--color-sobre-primario); }
 
 /* Tabla sencilla (comparativas, rankings) */
 .tabla { width: 100%; border-collapse: collapse; background: var(--color-superficie); border-radius: var(--radio); overflow: hidden; }
 .tabla th, .tabla td { text-align: left; padding: var(--espacio-2) var(--espacio-3); border-bottom: 1px solid var(--color-borde); }
 .tabla th { font-size: 0.8rem; color: var(--color-texto-suave); }
+/* El título que recibe el foco con useRef (perfil del Foodie) no
+   necesita el recuadro del foco: el lector de pantalla ya lo anuncia */
+h2[tabindex="-1"]:focus { outline: none; }
+
+/* AJUSTES DE PANTALLA PARA PARECERSE AL FIGMA (solo CSS, sin tocar el JSX) */
+
+/* Título de cada pantalla (Foodies, Guardados): Poppins 24 px */
+section > h2:first-child { font-size: 1.5rem; margin-bottom: 0; }
+
+/* Ficha del restaurante (la única pantalla con una .card dentro del article):
+   la foto pasa arriba del todo a lo ancho, y «Volver» flota encima, redondo */
+article:has(> .card) { position: relative; }
+article:has(> .card) > .card {
+  order: -1;
+  margin: calc(var(--espacio-4) * -1) calc(var(--espacio-4) * -1) 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+article:has(> .card) > .card > div { aspect-ratio: 4 / 3; font-size: 4rem; }
+article:has(> .card) > .btn:first-child {
+  position: absolute;
+  top: var(--espacio-3);
+  left: 0;
+  z-index: 1;
+  background: var(--color-fondo);
+  box-shadow: var(--sombra);
+}
+/* Nombre del restaurante con la sombra suave del Figma */
+article:has(> .card) > h2:first-of-type {
+  font-size: 1.5rem;
+  margin-bottom: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Perfil del Foodie: avatar grande y nombre en negro, como en el Figma */
+article > .row:has(> h2) > span:first-child {
+  width: 80px;
+  height: 80px;
+  font-size: 2rem;
+  border-width: 3px;
+}
+article > .row:has(> h2) > h2 { font-size: 1.5rem; color: var(--color-texto); font-family: var(--fuente); font-weight: 700; margin: 0; }
+
+/* Lista de Foodies: filas sin tarjeta (como «Siguiendo» del Figma);
+   las reseñas sí siguen en tarjeta */
+.list li:has(> a) { background: transparent; box-shadow: none; padding: var(--espacio-2) 0; }

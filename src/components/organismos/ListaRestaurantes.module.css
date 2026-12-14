@@ -1,6 +1,7 @@
-/* Rejilla de tarjetas: tantas columnas como quepan */
+/* Lista de tarjetas en una columna, como en Inicio del Figma;
+   en pantallas anchas, dos columnas */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: var(--espacio-3);
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--espacio-4);
 }

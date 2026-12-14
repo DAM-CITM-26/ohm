@@ -1,12 +1,16 @@
+/* Círculo con la inicial y el aro verde oscuro de las fotos del Figma */
 .avatar {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   flex: none;
   border-radius: 50%;
-  background: var(--color-primario);
+  background: var(--color-superficie);
+  border: 2px solid var(--color-secundario);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-sobre-primario);
-  font-weight: 700;
+  color: var(--color-secundario);
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: 1.1rem;
 }
