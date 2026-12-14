@@ -54,7 +54,8 @@ Se encuentran directamente en `src/components/`.
 | Componente | Función |
 |---|---|
 | `Cargando.jsx` | Muestra un mensaje mientras se están obteniendo los datos. |
-| `Error.jsx` | Muestra los errores de carga y permite volver a intentar la petición. |
+| `ErrorCarga.jsx` | Muestra los errores de carga y permite volver a intentar la petición. |
+| `Layout.jsx` | Estructura común de todas las pantallas: la cabecera, la barra de pestañas y el `<Outlet />`. |
 
 ## Pantallas
 
@@ -112,7 +113,7 @@ Gestionan tres estados principales:
 
 También incluyen una función `reintentar` que permite repetir la petición cuando se produce un error.
 
-Las pantallas utilizan los componentes `Cargando` y `Error` para mostrar los estados correspondientes.
+Las pantallas utilizan los componentes `Cargando` y `ErrorCarga` para mostrar los estados correspondientes.
 
 ## Lógica y utilidades
 
@@ -172,5 +173,9 @@ La separación de responsabilidades permite mantener el código organizado:
 - `hooks/`: lógica reutilizable para gestionar datos y estados.
 - `data/`: acceso a la API y datos locales.
 - `utils/`: funciones auxiliares independientes de la interfaz.
+
+## Estilos
+
+Cada componente lleva sus estilos en un CSS Module (`Componente.module.css`), en la misma carpeta que el componente. En `src/index.css` solo quedan las variables, el reset y las utilidades que comparten las pantallas (`.stack`, `.row`, `.list`, `.card`, `.card-meta`, `.tag` y `.btn`).
 
 Esta organización facilita el mantenimiento, la reutilización de componentes y la ampliación de funcionalidades en futuros sprints.
