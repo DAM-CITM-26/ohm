@@ -113,7 +113,7 @@ main {
   background: var(--color-borde);
   color: var(--color-texto);
 }
-.tag-rapida { background: #DCEFE6; color: #1E5A45; }
+
 .tag-larga { background: #F3DADA; color: #7E2626; }
 .tag-sprint { background: var(--color-texto); color: var(--color-fondo); }
 
