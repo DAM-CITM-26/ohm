@@ -71,9 +71,9 @@ main {
   text-decoration: none;
   display: block;
 }
-.card-cuerpo { padding: var(--espacio-3); display: flex; flex-direction: column; gap: var(--espacio-1); }
+
 .card-meta { font-size: 0.85rem; color: var(--color-texto-suave); }
-.card-cuerpo .tag { align-self: flex-start; }
+
 
 
 /* Carrusel: una fila que se desliza de lado */
@@ -114,7 +114,6 @@ main {
   color: var(--color-texto);
 }
 .tag-rapida { background: #DCEFE6; color: #1E5A45; }
-.tag-media { background: #FBEBCF; color: #7A4E0C; }
 .tag-larga { background: #F3DADA; color: #7E2626; }
 .tag-sprint { background: var(--color-texto); color: var(--color-fondo); }
 
