@@ -3,12 +3,19 @@
   min-width: 0;
 }
 
+/* Quién escribe la reseña: en negro y sin subrayar */
+.crece a {
+  color: var(--color-texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .estrellas {
   color: var(--color-acento);
   letter-spacing: 2px;
 }
 
 .meta {
-  font-size: 0.85rem;
-  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+  color: var(--color-texto);
 }
