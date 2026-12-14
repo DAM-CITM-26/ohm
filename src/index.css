@@ -10,7 +10,7 @@
   --color-sobre-primario: #1C1C1C;  /* texto encima del naranja */
   --color-secundario: #2A3C22;      /* secondary: verde oscuro (títulos) */
   --color-acento: #FC8A2D;
-  --color-primario-contraste: #A94F08
+  --color-primario-contraste: #A94F08;
   --color-fondo: #FFFFFF;           /* fondo */
   --color-superficie: #F7F7F7;      /* surface: tarjetas */
   --color-texto: #1C1C1C;
@@ -66,6 +66,9 @@ main {
 /* Colocar sin pensar: en columna o en fila, con hueco entre elementos */
 .stack { display: flex; flex-direction: column; gap: var(--espacio-4); }
 .stack > .btn { align-self: flex-start; }
+.inicio {
+  gap: var(--espacio-5);
+}
 .row { display: flex; align-items: center; gap: var(--espacio-2); flex-wrap: wrap; }
 .seccion { margin-bottom: var(--espacio-5); }
 

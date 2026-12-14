@@ -27,7 +27,7 @@ export default function Inicio() {
   const restaurantes = filtrarRestaurantes(datos, { texto, cocina, vista }, siguiendo)
 
   return (
-    <section className="stack">
+    <section className="stack inicio">
       <Buscador valor={texto} onCambio={setTexto} />
       <Chips opciones={['Todos', 'Siguiendo']} valor={vista} onCambio={setVista} />
       <Chips opciones={['Todas', ...cocinasDe(datos)]} valor={cocina} onCambio={setCocina} />
