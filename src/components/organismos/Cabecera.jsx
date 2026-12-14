@@ -1,6 +1,8 @@
+import estilos from './Cabecera.module.css'
+
 export function Cabecera({ titulo }) {
   return (
-    <header className="cabecera">
+    <header className={estilos.cabecera}>
       <h1>{titulo}</h1>
     </header>
   )

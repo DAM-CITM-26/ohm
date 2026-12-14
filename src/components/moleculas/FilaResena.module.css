@@ -1,0 +1,14 @@
+.crece {
+  flex: 1;
+  min-width: 0;
+}
+
+.estrellas {
+  color: var(--color-acento);
+  letter-spacing: 2px;
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
