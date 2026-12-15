@@ -1,69 +1,46 @@
-# AGENTS.md · OhM · DAM 2026-27
+# AGENTS.md — Instrucciones del proyecto OhM
 
-## Quiénes somos
+Este archivo define el contexto, las convenciones y las restricciones técnicas de **OhM**, una aplicación web progresiva (PWA) desarrollada en React + Vite para descubrir y valorar restaurantes recomendados por Foodies.
 
-Somos el equipo OhM: Ainhoa Carayol, Lucía Sangüesa y Arnau Valls. Desarrollamos OhM, una app de restaurantes y Foodies, en React, a partir de la referencia de clase hecha en HTML, CSS y JavaScript.
+## 1. Stack y arquitectura
+- **Framework:** React 18 + Vite (`base: './'` para despliegue en GitHub Pages).
+- **Enrutado:** `react-router-dom` usando **`HashRouter`** (obligatorio para evitar errores 404 al recargar rutas en GitHub Pages).
+- **Rutas disponibles:**
+  - `/` (`Inicio`): listado de restaurantes, buscador por nombre/barrio, filtro por tipo de cocina y vista «Siguiendo».
+  - `/foodies` (`Foodies`): directorio de perfiles Foodie.
+  - `/guardados` (`Guardados`): restaurantes guardados por el usuario con contador.
+  - `/restaurante/:id` (`Restaurante`): ficha detallada, botón de guardar, estrellas pulsables para valorar y reseñas.
+  - `/foodie/:id` (`Foodie`): perfil del Foodie, botón de seguir y lista de restaurantes reseñados.
+  - `*` (`NoEncontrado`): pantalla de error 404 con enlace para volver al inicio.
+- **Estado global y persistencia (`src/context/`):**
+  - `GuardadosContext.jsx`: gestiona la lista de restaurantes guardados en `localStorage` bajo la clave `ohm-guardados`.
+  - `UsuarioContext.jsx`: gestiona los Foodies seguidos (`ohm-siguiendo`) y las valoraciones propias (`ohm-valoraciones`) en `localStorage`.
+- **Datos y hooks (`src/services/` y `src/hooks/`):**
+  - Consumo de la API pública DummyJSON adaptada en `src/services/api.js`.
+  - Todos los hooks de datos reutilizan el hook base `useDatos` para gestionar `datos`, `cargando`, `error` y `reintentar`.
+- **PWA y modo sin conexión (`public/`):**
+  - `manifest.webmanifest` con iconos propios y `sw.js` (service worker) que cachea los archivos estáticos para abrir la app instalada sin conexión (mostrando `ErrorCarga` si fallan las peticiones de red).
 
-Solo podemos usar lo que hemos visto en clase. Si algo necesita una técnica que todavía no hemos visto, avísanos y propón una alternativa con lo que sí está permitido.
+## 2. Estilos y accesibilidad
+- **CSS Modules:** cada componente propio (`atomos/`, `moleculas/`, `organismos/`, `Layout`, `Cargando`, `ErrorCarga`) tiene su archivo `.module.css` encapsulado.
+- **Tokens globales (`src/index.css`):** paleta basada en el prototipo de Figma (`--color-primario` naranja y `--color-primario-contraste` oscuro para garantizar ratios de contraste WCAG AA/AAA en Lighthouse).
+- **Accesibilidad:** uso obligatorio de etiquetas semánticas, gestión de foco (`:focus-visible` y foco inicial en `Foodie`), `aria-pressed` en botones de estado (Guardar/Seguir), `aria-label` descriptivos y `aria-hidden="true"` en iconos decorativos.
 
-## Stack
+## 3. Convenciones de código y Git
+- **Idioma:** todo el código (componentes, funciones, variables, comentarios y commits) debe estar en **español**.
+- **Nomenclatura:**
+  - Componentes y archivos JSX/CSS Modules en `PascalCase` (`TarjetaRestaurante.jsx`, `TarjetaRestaurante.module.css`).
+  - Funciones, variables y hooks en `camelCase` (`useDatos`, `notaMedia`, `filtrarRestaurantes`).
+  - En métodos `.map()`, usar nombres descriptivos (`(restaurante) => ...`, `(foodie) => ...`), nunca letras sueltas.
+- **Flujo de trabajo:** una rama por tarea (`s3-...`), commits pequeños y descriptivos, y Pull Request revisada e integrada por otra persona del equipo antes de entrar en `main`.
 
-- React con Vite, en JavaScript (`.jsx`), sin TypeScript.
-- El CSS de la referencia, en `src/index.css`.
-- `src/components/`: componentes reutilizables, en `atomos/`, `moleculas/` y `organismos/`.
-- `src/pages/`: una pantalla por dirección.
-- `src/hooks/`: custom hooks con el estado, su lógica y los efectos (ficheros `.js`).
-- `src/data/api.js`: el único fichero que pide datos a la API (DummyJSON).
-- `src/utils/`: funciones puras de cálculo.
-- `docs/`: documentación (`datos.md`, `componentes.md`, `rutas.md`).
-- No se instala ninguna dependencia sin preguntarnos antes.
+## 4. Comandos útiles
+- `npm run dev` — servidor local de desarrollo.
+- `npm test` — ejecuta las 14 pruebas unitarias con **Vitest** sobre las funciones puras de `src/utils/`.
+- `npm run build` — genera la versión de producción en `dist/` (debe terminar sin errores ni warnings).
 
-## Permitido (hasta el Sprint 2)
-
-- React, JSX, componentes y props.
-- `useState` y el estado en el padre común; eventos con `onClick` y `onChange`.
-- Listas con `.map()` y `key`; renderizado condicional.
-- Funciones puras en `src/utils/`.
-- Sprint 2: `useEffect` con sus dependencias y su limpieza, y la función async dentro del efecto.
-- Sprint 2: `fetch` con async/await, solo en `src/data/api.js`, comprobando `respuesta.ok`.
-- Sprint 2: los tres estados: «cargando», error con «Reintentar» y «sin resultados».
-- Sprint 2: custom hooks en `src/hooks/` (`useRestaurantes`, `useRestaurante(id)`, `useFoodies`, `useFoodie(id)`).
-- Sprint 2: debounce con `setTimeout` y la limpieza del efecto, si el buscador pregunta a la API.
-- Sprint 2: React Router: `BrowserRouter`, `Routes`, `Route`, `Link`, `NavLink`.
-- Sprint 2: `useParams` y la ruta del detalle (`/restaurante/:id`, `/foodie/:id`).
-- Sprint 2: la ruta de «no encontrado» (`path="*"`).
-- Sprint 2: rutas anidadas con `Outlet` para el layout con la barra de pestañas.
-- Sprint 2: `useNavigate` y `useRef` (por ejemplo, para dar el foco a un elemento).
-
-## Prohibido
-
-- TypeScript.
-- `document.querySelector`, `innerHTML`, `addEventListener` y cualquier forma de tocar el DOM a mano.
-- Context, localStorage y publicar en GitHub Pages: llegan en el Sprint 3.
-- Pruebas con Vitest: Sprint 3.
-- Instalar dependencias o librerías que no hayamos visto en clase sin preguntarnos.
-- Llamar a `fetch` fuera de `src/data/api.js`, o meter cálculos, efectos o llamadas dentro de los componentes.
-
-## Cómo tiene que responder
-
-- Antes del código, el plan en 3-5 líneas y qué concepto de clase usa.
-- Una pieza cada vez, nunca una pantalla entera de golpe.
-- Si pedimos revisar o corregir una parte, no reescribas todo el fichero.
-- Explica los cambios para que los entendamos y sepamos explicarlos en la demo.
-- Si hay varias formas, la más sencilla de las vistas en clase.
-- Props propias en castellano y distintas de las nativas (`onCambio`, no `onChange`).
-- Al proponer un commit, usa este formato: título corto `tipo(ámbito): qué`, y en la descripción `Qué:`, `Por qué:`, `Cómo:`, `Referencia:`, `Concepto:`, `IA:`.
-
-## Nuestro proyecto
-
-- **App:** OhM. Descubrir restaurantes, leer las reseñas de los Foodies y ver cuáles recomiendan los Foodies que sigues.
-- **Referencia:** https://dam-citm-26.github.io/referencias/ohm/ (su código, en github.com/DAM-CITM-26/referencias)
-- **Pantallas del sprint en curso (Sprint 2):** la barra de pestañas, la ficha del restaurante (`/restaurante/:id`), la lista de Foodies (`/foodies`), el perfil de un Foodie (`/foodie/:id`) y la página de «no encontrado».
-- **Modelo de datos:** `docs/datos.md`
-- **Componentes de cada pantalla:** `docs/componentes.md`
-- **Rutas:** `docs/rutas.md`
-
-## Lo que hemos aprendido
-
-- 17/11 · La IA tiene que usar solo lo visto en clase y avisar antes de proponer algo que todavía no hemos aprendido.
-- 25/11 · La IA hizo de golpe todas las tareas del Sprint 2, también las de Lucía y Ainhoa, en ramas que no eran nuestras. Regla: trabaja solo en la tarea de quien te lo pide, en su rama, y nunca en la de otra persona.
+## 5. Reglas para asistentes de IA
+- **No cambiar `HashRouter` por `BrowserRouter`:** rompería la navegación en GitHub Pages.
+- **No añadir librerías externas** no vistas en clase sin consultar antes al equipo.
+- **Mantener la lógica pura en `src/utils/`:** cualquier cálculo o filtrado nuevo debe ir acompañado de su prueba unitaria en Vitest.
+- **Respetar los tokens de contraste** al modificar estilos para no degradar la puntuación de Lighthouse (100 en accesibilidad).
